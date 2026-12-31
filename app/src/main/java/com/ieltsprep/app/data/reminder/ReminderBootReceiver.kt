@@ -1,6 +1,5 @@
 package com.ieltsprep.app.data.reminder
 
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.ieltsprep.app.domain.usecase.reminder.ScheduleNextReminderUseCase
@@ -16,7 +15,7 @@ import javax.inject.Inject
  * This puts the next reminder back.
  */
 @AndroidEntryPoint
-class ReminderBootReceiver : BroadcastReceiver() {
+class ReminderBootReceiver : HiltBroadcastReceiver() {
 
     @Inject lateinit var scheduleNextReminder: ScheduleNextReminderUseCase
 

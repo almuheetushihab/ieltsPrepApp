@@ -1,6 +1,9 @@
 package com.ieltsprep.app.ui.screens.onboarding
 
+import android.Manifest
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -13,9 +16,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ieltsprep.app.core.util.needsNotificationPermission
 import com.ieltsprep.app.ui.base.CollectEffects
 import com.ieltsprep.app.ui.base.UiEffect
 import com.ieltsprep.app.ui.navigation.Destination
@@ -45,7 +50,24 @@ fun OnboardingScreen(
         viewModel.onEvent(OnboardingEvent.OnBackClick)
     }
 
-    OnboardingContent(state = state, onEvent = viewModel::onEvent, modifier = modifier)
+    // Asks for the notification permission once, when the user presses Finish.
+    // Reminders need it on Android 13+. The plan is saved whatever the answer is.
+    val context = LocalContext.current
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        viewModel.onEvent(OnboardingEvent.OnNextClick)
+    }
+
+    OnboardingContent(
+        state = state,
+        onEvent = { event ->
+            if (event == OnboardingEvent.OnNextClick && state.step.isLast && context.needsNotificationPermission()) {
+                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                viewModel.onEvent(event)
+            }
+        },
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -83,7 +105,7 @@ internal fun OnboardingContent(
             transitionSpec = {
                 val forward = targetState.ordinal > initialState.ordinal
                 (slideInHorizontally { if (forward) it / 4 else -it / 4 } + fadeIn()) togetherWith
-                    (slideOutHorizontally { if (forward) -it / 4 else it / 4 } + fadeOut())
+                        (slideOutHorizontally { if (forward) -it / 4 else it / 4 } + fadeOut())
             },
             label = "onboarding_step",
         ) { step ->

@@ -1,6 +1,5 @@
 package com.ieltsprep.app.data.reminder
 
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.ieltsprep.app.domain.usecase.reminder.GetDueReminderTasksUseCase
@@ -14,7 +13,7 @@ import javax.inject.Inject
 
 /** Fires at a task time: shows the notification, then sets the next reminder. */
 @AndroidEntryPoint
-class ReminderReceiver : BroadcastReceiver() {
+class ReminderReceiver : HiltBroadcastReceiver() {
 
     @Inject lateinit var getDueReminderTasks: GetDueReminderTasksUseCase
     @Inject lateinit var notifier: ReminderNotifier
