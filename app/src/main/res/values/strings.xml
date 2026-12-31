@@ -38,4 +38,45 @@
     <string name="empty_tasks_message">Finish onboarding to get your daily routine.</string>
     <string name="word_of_the_day">Word of the day</string>
     <string name="quick_practice">Quick practice</string>
+
+    <!-- Common actions (more) -->
+    <string name="action_next">Next</string>
+    <string name="action_finish">Finish</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Onboarding steps -->
+    <string name="onboarding_step_format">Step %1$d of %2$d</string>
+    <string name="onboarding_save_failed">Could not save your plan. Please try again.</string>
+
+    <string name="onboarding_profile_title">About you</string>
+    <string name="onboarding_profile_subtitle">We use this to personalise your plan.</string>
+    <string name="onboarding_name_label">Your name</string>
+    <string name="onboarding_target_band">Target band</string>
+    <string name="onboarding_exam_type">IELTS type</string>
+    <string name="exam_type_academic">Academic</string>
+    <string name="exam_type_general">General Training</string>
+
+    <string name="onboarding_exam_date_title">When is your exam?</string>
+    <string name="onboarding_exam_date_subtitle">We count down the days for you on the home screen.</string>
+    <string name="onboarding_exam_date_pick">Choose exam date</string>
+    <string name="onboarding_exam_not_booked">I haven\'t booked my exam yet</string>
+
+    <string name="onboarding_classes_title">Your classes</string>
+    <string name="onboarding_classes_subtitle">Class days get a lighter routine, so you are not overloaded.</string>
+    <string name="onboarding_has_classes">I attend classes</string>
+    <string name="onboarding_class_days">Class days</string>
+    <string name="onboarding_class_start">Class starts</string>
+    <string name="onboarding_class_end">Class ends</string>
+    <string name="onboarding_class_time_error">The end time must be after the start time.</string>
+
+    <string name="onboarding_study_title">Daily study time</string>
+    <string name="onboarding_study_subtitle">How much time can you give to English on a free day?</string>
+    <string name="onboarding_study_hint">You can change this later in Settings.</string>
+    <string name="daily_minutes_format">%1$d min</string>
+
+    <!-- Reminders -->
+    <string name="reminder_channel_name">Study reminders</string>
+    <string name="reminder_channel_description">A reminder at the time of each task in your routine.</string>
+    <string name="reminder_text_format">%1$s · %2$d min. Time to practise.</string>
 </resources>
