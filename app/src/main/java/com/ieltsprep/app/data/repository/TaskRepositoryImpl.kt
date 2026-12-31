@@ -58,7 +58,7 @@ class TaskRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun seedDefaultRoutine() {
-        if (routineDao.countTasks() == 0) routineDao.insertTasks(DefaultRoutine.tasks())
+    override suspend fun seedDefaultRoutine(classEndMinutes: Int) {
+        if (routineDao.countTasks() == 0) routineDao.insertTasks(DefaultRoutine.tasks(classEndMinutes))
     }
 }

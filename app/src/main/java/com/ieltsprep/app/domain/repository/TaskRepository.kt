@@ -8,5 +8,5 @@ interface TaskRepository {
     fun observeTodayTasks(date: LocalDate): Flow<List<DailyTask>>
     fun observeFullyCompletedDates(): Flow<Set<LocalDate>>
     suspend fun setTaskDone(taskId: Long, date: LocalDate, done: Boolean)
-    suspend fun seedDefaultRoutine()
+    suspend fun seedDefaultRoutine(classEndMinutes: Int)
 }
