@@ -8,4 +8,5 @@ data class UserPreferences(
     val wifiOnlyDownloads: Boolean = true,
     val dailyWordCount: Int = 5,
     val authToken: String? = null,
+    val remindersEnabled: Boolean = true,
 )
