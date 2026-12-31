@@ -1,5 +1,4 @@
 package com.ieltsprep.app.data.local.datastore
-
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -28,6 +27,7 @@ class UserPreferencesDataSource @Inject constructor(
         val WIFI_ONLY_DOWNLOADS = booleanPreferencesKey("wifi_only_downloads")
         val DAILY_WORD_COUNT = intPreferencesKey("daily_word_count")
         val AUTH_TOKEN = stringPreferencesKey("auth_token")
+        val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")
     }
 
     val preferences: Flow<UserPreferences> = context.userPrefsDataStore.data.map { prefs ->
@@ -37,6 +37,7 @@ class UserPreferencesDataSource @Inject constructor(
             wifiOnlyDownloads = prefs[Keys.WIFI_ONLY_DOWNLOADS] ?: true,
             dailyWordCount = prefs[Keys.DAILY_WORD_COUNT] ?: 5,
             authToken = prefs[Keys.AUTH_TOKEN],
+            remindersEnabled = prefs[Keys.REMINDERS_ENABLED] ?: true,
         )
     }
 
@@ -54,6 +55,10 @@ class UserPreferencesDataSource @Inject constructor(
 
     suspend fun setDailyWordCount(count: Int) {
         context.userPrefsDataStore.edit { it[Keys.DAILY_WORD_COUNT] = count.coerceIn(3, 20) }
+    }
+
+    suspend fun setRemindersEnabled(value: Boolean) {
+        context.userPrefsDataStore.edit { it[Keys.REMINDERS_ENABLED] = value }
     }
 
     suspend fun setAuthToken(token: String?) {
