@@ -13,6 +13,9 @@ interface RoutineDao {
     @Query("SELECT * FROM routine_task WHERE isActive = 1 ORDER BY timeOfDayMinutes, sortOrder")
     fun observeActiveTasks(): Flow<List<RoutineTaskEntity>>
 
+    @Query("SELECT * FROM routine_task WHERE isActive = 1 ORDER BY timeOfDayMinutes, sortOrder")
+    suspend fun getActiveTasks(): List<RoutineTaskEntity>
+
     @Query("SELECT COUNT(*) FROM routine_task")
     suspend fun countTasks(): Int
 
