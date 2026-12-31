@@ -11,7 +11,7 @@ class CompleteOnboardingUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(profile: UserProfile = UserProfile.Default) {
         userRepository.saveProfile(profile)
-        taskRepository.seedDefaultRoutine()
+        taskRepository.seedDefaultRoutine(profile.classEndMinutes)
         userRepository.setOnboardingCompleted(true)
     }
 }
