@@ -33,4 +33,8 @@ class UserRepositoryImpl @Inject constructor(
     override suspend fun setThemeMode(mode: ThemeMode) {
         preferences.setThemeMode(mode)
     }
+
+    override suspend fun setRemindersEnabled(enabled: Boolean) {
+        preferences.setRemindersEnabled(enabled)
+    }
 }

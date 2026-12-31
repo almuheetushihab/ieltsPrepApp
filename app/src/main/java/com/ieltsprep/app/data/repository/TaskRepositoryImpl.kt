@@ -1,11 +1,14 @@
 package com.ieltsprep.app.data.repository
 
+
 import com.ieltsprep.app.data.local.dao.RoutineDao
 import com.ieltsprep.app.data.local.dao.UserProfileDao
 import com.ieltsprep.app.data.local.entity.TaskCompletionEntity
 import com.ieltsprep.app.data.local.seed.DefaultRoutine
 import com.ieltsprep.app.data.mapper.toDomain
+import com.ieltsprep.app.data.mapper.toRoutineTask
 import com.ieltsprep.app.domain.model.DailyTask
+import com.ieltsprep.app.domain.model.RoutineTask
 import com.ieltsprep.app.domain.model.UserProfile
 import com.ieltsprep.app.domain.repository.TaskRepository
 import com.ieltsprep.app.domain.util.DayTypeResolver
@@ -51,6 +54,9 @@ class TaskRepositoryImpl @Inject constructor(
                 }
                 .toSet()
         }
+
+    override suspend fun getActiveRoutine(): List<RoutineTask> =
+        routineDao.getActiveTasks().map { it.toRoutineTask() }
 
     override suspend fun setTaskDone(taskId: Long, date: LocalDate, done: Boolean) {
         routineDao.upsertCompletion(
